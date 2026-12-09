@@ -582,7 +582,7 @@ function pushChronologicalShortTermBlocks(params: {
         }
 
         let audioUrl: string | undefined;
-        if (msg.mediaType === "audio" && msg.mediaData?.sendOriginalAudio && msg.mediaUrl && history.length && msg === history[history.length - 1]) {
+        if (msg.mediaType === "audio" && msg.mediaData?.sendOriginalAudio && msg.mediaUrl && history.length && msg.id === history[history.length - 1]?.id) {
             audioUrl = msg.mediaUrl;
         }
 
@@ -1089,7 +1089,7 @@ export function assemblePromptPayload(input: AssemblerInput): LLMMessage[] {
             }
 
             let audioUrl: string | undefined;
-            if (msg.mediaType === "audio" && msg.mediaData?.sendOriginalAudio && msg.mediaUrl && history.length && msg === history[history.length - 1]) {
+            if (msg.mediaType === "audio" && msg.mediaData?.sendOriginalAudio && msg.mediaUrl && history.length && msg.id === history[history.length - 1]?.id) {
                 audioUrl = msg.mediaUrl;
             }
 
@@ -1866,7 +1866,7 @@ function pushGroupChronologicalShortTermBlocks(params: {
         }
 
         let audioUrl: string | undefined;
-        if (msg.mediaType === "audio" && msg.mediaData?.sendOriginalAudio && msg.mediaUrl && history.length && msg === history[history.length - 1]) {
+        if (msg.mediaType === "audio" && msg.mediaData?.sendOriginalAudio && msg.mediaUrl && history.length && msg.id === history[history.length - 1]?.id) {
             audioUrl = msg.mediaUrl;
         }
 
@@ -2360,7 +2360,7 @@ export function assembleGroupPromptPayload(input: GroupAssemblerInput): LLMMessa
             }
 
             let audioUrl: string | undefined;
-            if (msg.mediaType === "audio" && msg.mediaData?.sendOriginalAudio && msg.mediaUrl && history.length && msg === history[history.length - 1]) {
+            if (msg.mediaType === "audio" && msg.mediaData?.sendOriginalAudio && msg.mediaUrl && history.length && msg.id === history[history.length - 1]?.id) {
                 audioUrl = msg.mediaUrl;
             }
 
